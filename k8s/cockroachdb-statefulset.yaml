@@ -6,6 +6,7 @@ metadata:
 spec:
   serviceName: cockroachdb
   replicas: 3
+  podManagementPolicy: Parallel
   selector:
     matchLabels:
       app: cockroachdb
@@ -33,7 +34,6 @@ spec:
                 --store=/cockroach/cockroach-data \
                 --advertise-addr=${HOSTNAME}.cockroachdb.resilient-reserve.svc.cluster.local:26257 \
                 --listen-addr=0.0.0.0:26257 \
-                --sql-addr=0.0.0.0:26257 \
                 --http-addr=0.0.0.0:8080 \
                 --join=cockroachdb-0.cockroachdb.resilient-reserve.svc.cluster.local:26257,cockroachdb-1.cockroachdb.resilient-reserve.svc.cluster.local:26257,cockroachdb-2.cockroachdb.resilient-reserve.svc.cluster.local:26257 \
                 --cache=256MiB \
