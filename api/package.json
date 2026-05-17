@@ -1,13 +1,14 @@
 {
   "name": "api",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Reservation API for Resilient Reserve",
+  "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/server.js",
+    "dev": "node src/server.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Le Dinh Bao",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
