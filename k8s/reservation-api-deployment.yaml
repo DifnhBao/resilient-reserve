@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reservation-api
+  namespace: resilient-reserve
+  labels:
+    app: reservation-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: reservation-api
+  template:
+    metadata:
+      labels:
+        app: reservation-api
+    spec:
+      containers:
+        - name: reservation-api
+          image: resilient-reserve-api:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"
+            - name: DB_HOST
+              value: "cockroachdb-public.resilient-reserve.svc.cluster.local"
+            - name: DB_PORT
+              value: "26257"
+            - name: DB_NAME
+              value: "flight_reservations"
+            - name: DB_USER
+              value: "root"
+            - name: DB_PASSWORD
+              value: ""
+            - name: DB_POOL_SIZE
+              value: "10"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
