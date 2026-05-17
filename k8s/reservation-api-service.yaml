@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: reservation-api
+  namespace: resilient-reserve
+  labels:
+    app: reservation-api
+spec:
+  type: ClusterIP
+  selector:
+    app: reservation-api
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
