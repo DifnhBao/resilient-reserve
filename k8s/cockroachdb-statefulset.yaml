@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: cockroachdb
+  namespace: resilient-reserve
+spec:
+  serviceName: cockroachdb
+  replicas: 3
+  selector:
+    matchLabels:
+      app: cockroachdb
+  template:
+    metadata:
+      labels:
+        app: cockroachdb
+    spec:
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: cockroachdb
+          image: cockroachdb/cockroach:v24.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: grpc
+              containerPort: 26257
+            - name: http
+              containerPort: 8080
+          command:
+            - /bin/bash
+            - -ecx
+            - |
+              exec /cockroach/cockroach start \
+                --insecure \
+                --advertise-host=${HOSTNAME}.cockroachdb.resilient-reserve.svc.cluster.local \
+                --listen-addr=0.0.0.0:26257 \
+                --sql-addr=0.0.0.0:26257 \
+                --http-addr=0.0.0.0:8080 \
+                --join=cockroachdb-0.cockroachdb.resilient-reserve.svc.cluster.local,cockroachdb-1.cockroachdb.resilient-reserve.svc.cluster.local,cockroachdb-2.cockroachdb.resilient-reserve.svc.cluster.local \
+                --cache=.25 \
+                --max-sql-memory=.25
+          volumeMounts:
+            - name: datadir
+              mountPath: /cockroach/cockroach-data
+          readinessProbe:
+            httpGet:
+              path: /health?ready=1
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+  volumeClaimTemplates:
+    - metadata:
+        name: datadir
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 5Gi
