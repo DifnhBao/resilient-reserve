@@ -1,0 +1,4 @@
+NAME            READY   STATUS    RESTARTS   AGE     IP            NODE                              NOMINATED NODE   READINESS GATES
+cockroachdb-0   1/1     Running   0          2m57s   10.244.0.24   resilient-reserve-control-plane   <none>           <none>
+cockroachdb-1   1/1     Running   0          2m57s   10.244.0.23   resilient-reserve-control-plane   <none>           <none>
+cockroachdb-2   1/1     Running   0          2m57s   10.244.0.25   resilient-reserve-control-plane   <none>           <none>
