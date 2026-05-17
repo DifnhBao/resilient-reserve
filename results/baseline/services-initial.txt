@@ -1,0 +1,3 @@
+NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)              AGE
+cockroachdb          ClusterIP   None         <none>        26257/TCP,8080/TCP   26m
+cockroachdb-public   ClusterIP   10.96.6.34   <none>        26257/TCP,8080/TCP   26m
