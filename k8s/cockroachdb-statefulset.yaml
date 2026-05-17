@@ -30,13 +30,14 @@ spec:
             - |
               exec /cockroach/cockroach start \
                 --insecure \
-                --advertise-host=${HOSTNAME}.cockroachdb.resilient-reserve.svc.cluster.local \
+                --store=/cockroach/cockroach-data \
+                --advertise-addr=${HOSTNAME}.cockroachdb.resilient-reserve.svc.cluster.local:26257 \
                 --listen-addr=0.0.0.0:26257 \
                 --sql-addr=0.0.0.0:26257 \
                 --http-addr=0.0.0.0:8080 \
-                --join=cockroachdb-0.cockroachdb.resilient-reserve.svc.cluster.local,cockroachdb-1.cockroachdb.resilient-reserve.svc.cluster.local,cockroachdb-2.cockroachdb.resilient-reserve.svc.cluster.local \
-                --cache=.25 \
-                --max-sql-memory=.25
+                --join=cockroachdb-0.cockroachdb.resilient-reserve.svc.cluster.local:26257,cockroachdb-1.cockroachdb.resilient-reserve.svc.cluster.local:26257,cockroachdb-2.cockroachdb.resilient-reserve.svc.cluster.local:26257 \
+                --cache=256MiB \
+                --max-sql-memory=256MiB
           volumeMounts:
             - name: datadir
               mountPath: /cockroach/cockroach-data
