@@ -1,0 +1,5 @@
+SET
+check_name	flight_id	flight_no	available_seats
+check_name	flight_id	flight_no	total_seats	available_seats
+check_name	flight_id	seat_no	duplicate_count
+check_name	flight_id	flight_no	total_seats	available_seats	confirmed_count	computed_total

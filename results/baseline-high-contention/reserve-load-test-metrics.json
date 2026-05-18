@@ -3,53 +3,39 @@
   "api_base_url": "http://localhost:3000",
   "total_requests": 50,
   "concurrency": 50,
-  "success": 5,
-  "failed": 45,
-  "success_rate": 10,
-  "avg_latency_ms": 1290.52,
-  "p95_latency_ms": 1908.95,
-  "p99_latency_ms": 3270.01,
-  "throughput_tps": 14.72,
-  "duration_sec": 3.4,
+  "success": 47,
+  "failed": 3,
+  "success_rate": 94,
+  "avg_latency_ms": 3422.91,
+  "p95_latency_ms": 8708.23,
+  "p99_latency_ms": 9784.15,
+  "throughput_tps": 3.7,
+  "duration_sec": 13.53,
   "status_breakdown": {
-    "201": 5,
-    "409": 45
+    "201": 47,
+    "500": 3
   },
   "sample_errors": [
     {
       "ok": false,
-      "status": 409,
-      "latency_ms": 219.830403,
-      "message": "duplicate key value violates unique constraint \"reservations_flight_id_seat_no_key\"",
-      "code": "23505"
+      "status": 500,
+      "latency_ms": 8613.950983,
+      "message": "restart transaction: TransactionRetryWithProtoRefreshError: WriteTooOldError: write for key /Table/108/1/\"\\x9f=\\xe3\\x00\\xf7\\xfbK\\xaf\\x81\\tx\\xd4m\\xde\\x1ev\"/0 at timestamp 1779093955.154200530,2 too old; must write at or above 1779093955.853371518,3: \"sql txn\" meta={id=885feb9c key=/Table/109/1/\"Ȗv\\x01\\x92\\xc4F\\x96\\xabk\\xcf\\x0e\\x97|\\x13\\x9c\"/0 iso=Serializable pri=0.04361724 epo=9 ts=1779093956.154841143,2 min=1779093952.056244994,0 seq=3} lock=true stat=PENDING rts=1779093955.154200530,2 wto=false gul=1779093952.556244994,0 isn=1",
+      "code": "40001"
     },
     {
       "ok": false,
-      "status": 409,
-      "latency_ms": 965.64566,
-      "message": "duplicate key value violates unique constraint \"reservations_flight_id_seat_no_key\"",
-      "code": "23505"
+      "status": 500,
+      "latency_ms": 8708.233846,
+      "message": "restart transaction: TransactionRetryWithProtoRefreshError: WriteTooOldError: write for key /Table/108/1/\"\\x9f=\\xe3\\x00\\xf7\\xfbK\\xaf\\x81\\tx\\xd4m\\xde\\x1ev\"/0 at timestamp 1779093955.184967098,2 too old; must write at or above 1779093955.853371518,3: \"sql txn\" meta={id=248c58e9 key=/Table/109/1/\"\\x82\\xe1\\x9f0\\xe6^C\\xf4\\xba\\xadOu\\x13\\xab\\xd6^\"/0 iso=Serializable pri=0.07550246 epo=9 ts=1779093956.311041505,2 min=1779093952.057656518,0 seq=3} lock=true stat=PENDING rts=1779093955.184967098,2 wto=false gul=1779093952.557656518,0 isn=1",
+      "code": "40001"
     },
     {
       "ok": false,
-      "status": 409,
-      "latency_ms": 961.474376,
-      "message": "duplicate key value violates unique constraint \"reservations_flight_id_seat_no_key\"",
-      "code": "23505"
-    },
-    {
-      "ok": false,
-      "status": 409,
-      "latency_ms": 966.166237,
-      "message": "duplicate key value violates unique constraint \"reservations_flight_id_seat_no_key\"",
-      "code": "23505"
-    },
-    {
-      "ok": false,
-      "status": 409,
-      "latency_ms": 971.217513,
-      "message": "duplicate key value violates unique constraint \"reservations_flight_id_seat_no_key\"",
-      "code": "23505"
+      "status": 500,
+      "latency_ms": 9784.14759,
+      "message": "restart transaction: TransactionRetryWithProtoRefreshError: WriteTooOldError: write for key /Table/108/1/\"\\x9f=\\xe3\\x00\\xf7\\xfbK\\xaf\\x81\\tx\\xd4m\\xde\\x1ev\"/0 at timestamp 1779093955.853371518,3 too old; must write at or above 1779093957.258376483,3: \"sql txn\" meta={id=36e29dc4 key=/Table/109/1/\"\\n\\x97\\x966\\x13r@ڈ\\x88\\xac\\x10\\xa6%\\xdf\\x0e\"/0 iso=Serializable pri=0.08497201 epo=9 ts=1779093957.258376483,3 min=1779093952.071997120,0 seq=3} lock=true stat=PENDING rts=1779093955.853371518,3 wto=false gul=1779093952.571997120,0 isn=1",
+      "code": "40001"
     }
   ]
 }
