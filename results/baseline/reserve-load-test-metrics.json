@@ -1,49 +1,55 @@
 {
   "experiment": "baseline",
   "api_base_url": "http://localhost:3000",
-  "total_requests": 5,
-  "concurrency": 2,
-  "success": 0,
-  "failed": 5,
-  "success_rate": 0,
-  "avg_latency_ms": 17.38,
-  "p95_latency_ms": 26.73,
-  "p99_latency_ms": 26.73,
-  "throughput_tps": 37.59,
-  "duration_sec": 0.13,
+  "total_requests": 50,
+  "concurrency": 50,
+  "success": 41,
+  "failed": 9,
+  "success_rate": 82,
+  "avg_latency_ms": 4776.35,
+  "p95_latency_ms": 6627.28,
+  "p99_latency_ms": 7436.79,
+  "throughput_tps": 6.34,
+  "duration_sec": 7.89,
   "status_breakdown": {
-    "409": 5
+    "201": 41,
+    "500": 9
   },
   "sample_errors": [
     {
       "ok": false,
-      "status": 409,
-      "latency_ms": 21.185901,
-      "message": "Sold out"
+      "status": 500,
+      "latency_ms": 6190.867609,
+      "message": "restart transaction: TransactionRetryWithProtoRefreshError: WriteTooOldError: write for key /Table/108/1/\"\\xea(\\xde\\x06\\x19zI\\xbf\\xa9;\\xda/ی\\x88y\"/0 at timestamp 1779091875.930155736,0 too old; must write at or above 1779091875.930155736,2: \"sql txn\" meta={id=2b8f28a7 key=/Table/109/1/\"\\U000af7dd\\\\\\xb1F$\\x8fx\\x94\\x86\\x92e\\xf8\\x9c\"/0 iso=Serializable pri=0.00768309 epo=0 ts=1779091875.930155736,2 min=1779091875.930155736,0 seq=2} lock=true stat=PENDING rts=1779091875.930155736,0 wto=false gul=1779091876.430155736,0",
+      "code": "40001"
     },
     {
       "ok": false,
-      "status": 409,
-      "latency_ms": 26.732591,
-      "message": "Sold out"
+      "status": 500,
+      "latency_ms": 6381.75872,
+      "message": "restart transaction: TransactionRetryWithProtoRefreshError: WriteTooOldError: write for key /Table/108/1/\"\\xea(\\xde\\x06\\x19zI\\xbf\\xa9;\\xda/ی\\x88y\"/0 at timestamp 1779091876.060537853,0 too old; must write at or above 1779091876.060537853,2: \"sql txn\" meta={id=da0b16c7 key=/Table/109/1/\"\\xae\\x1c-S'UIP\\xaf\\xeee\\xb8\\x91*\\xa6\\xe7\"/0 iso=Serializable pri=0.00422141 epo=0 ts=1779091876.060537853,2 min=1779091876.060537853,0 seq=2} lock=true stat=PENDING rts=1779091876.060537853,0 wto=false gul=1779091876.560537853,0",
+      "code": "40001"
     },
     {
       "ok": false,
-      "status": 409,
-      "latency_ms": 14.370079,
-      "message": "Sold out"
+      "status": 500,
+      "latency_ms": 6415.96276,
+      "message": "restart transaction: TransactionRetryWithProtoRefreshError: ReadWithinUncertaintyIntervalError: read at time 1779091876.143195508,0 encountered previous write with future timestamp 1779091876.143195508,1 within uncertainty interval `t <= (local=1779091876.156524953,0, global=1779091876.643195508,0)`; observed timestamps: [{1 1779091876.156524953,0} {2 1779091876.143195508,0}]: \"sql txn\" meta={id=bb57afd0 key=/Min iso=Serializable pri=0.01643449 epo=0 ts=1779091876.143195508,0 min=1779091876.143195508,0 seq=0} lock=false stat=PENDING rts=1779091876.143195508,0 wto=false gul=1779091876.643195508,0",
+      "code": "40001"
     },
     {
       "ok": false,
-      "status": 409,
-      "latency_ms": 13.496633,
-      "message": "Sold out"
+      "status": 500,
+      "latency_ms": 6419.547947,
+      "message": "restart transaction: TransactionRetryWithProtoRefreshError: ReadWithinUncertaintyIntervalError: read at time 1779091876.136699616,0 encountered previous write with future timestamp 1779091876.143195508,1 within uncertainty interval `t <= (local=1779091876.167374419,0, global=1779091876.636699616,0)`; observed timestamps: [{1 1779091876.167374419,0} {2 1779091876.136699616,0}]: \"sql txn\" meta={id=7bc59898 key=/Min iso=Serializable pri=0.00208728 epo=0 ts=1779091876.136699616,0 min=1779091876.136699616,0 seq=0} lock=false stat=PENDING rts=1779091876.136699616,0 wto=false gul=1779091876.636699616,0",
+      "code": "40001"
     },
     {
       "ok": false,
-      "status": 409,
-      "latency_ms": 11.134299,
-      "message": "Sold out"
+      "status": 500,
+      "latency_ms": 6627.282159,
+      "message": "restart transaction: TransactionRetryWithProtoRefreshError: WriteTooOldError: write for key /Table/108/1/\"\\xea(\\xde\\x06\\x19zI\\xbf\\xa9;\\xda/ی\\x88y\"/0 at timestamp 1779091876.266076099,0 too old; must write at or above 1779091876.317701455,2: \"sql txn\" meta={id=43521773 key=/Table/109/1/\"\\x9a\\xcbφGJH\\\"\\xa9\\xf03\\xdc+\\\\\\x04\\xeb\"/0 iso=Serializable pri=0.01173900 epo=0 ts=1779091876.317701455,2 min=1779091876.266076099,0 seq=2} lock=true stat=PENDING rts=1779091876.266076099,0 wto=false gul=1779091876.766076099,0",
+      "code": "40001"
     }
   ]
 }

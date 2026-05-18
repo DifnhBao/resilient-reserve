@@ -66,39 +66,87 @@ function isRetryableCockroachError(error) {
   );
 }
 
-async function runSerializableTransaction(fn, maxRetries = 5) {
-  let lastError;
+// async function runSerializableTransaction(fn, maxRetries = 5) {
+//   let lastError;
 
-  for (let attempt = 1; attempt <= maxRetries; attempt++) {
-    const client = await pool.connect();
+//   for (let attempt = 1; attempt <= maxRetries; attempt++) {
+//     const client = await pool.connect();
 
-    try {
-      await client.query("BEGIN");
+//     try {
+//       await client.query("BEGIN");
 
-      const result = await fn(client, attempt);
+//       const result = await fn(client, attempt);
 
-      await client.query("COMMIT");
-      return result;
-    } catch (error) {
-      lastError = error;
+//       await client.query("COMMIT");
+//       return result;
+//     } catch (error) {
+//       lastError = error;
 
+//       try {
+//         await client.query("ROLLBACK");
+//       } catch (_) {}
+
+//       if (isRetryableCockroachError(error) && attempt < maxRetries) {
+//         transactionRetryCounter.inc();
+//         await new Promise((resolve) => setTimeout(resolve, attempt * 50));
+//         continue;
+//       }
+
+//       throw error;
+//     } finally {
+//       client.release();
+//     }
+//   }
+
+//   throw lastError;
+// }
+
+/*
+  BEGIN chỉ mở một lần.
+  SAVEPOINT cockroach_restart tạo điểm retry đúng kiểu CockroachDB.
+  Khi lỗi 40001, rollback về savepoint, không phải bỏ toàn bộ connection flow.
+  maxRetries tăng từ 5 lên 10.
+  backoff tăng dần để giảm xung đột.
+*/
+async function runSerializableTransaction(fn, maxRetries = 10) {
+  const client = await pool.connect();
+
+  try {
+    await client.query("BEGIN");
+    await client.query("SAVEPOINT cockroach_restart");
+
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
-        await client.query("ROLLBACK");
-      } catch (_) {}
+        const result = await fn(client, attempt);
 
-      if (isRetryableCockroachError(error) && attempt < maxRetries) {
-        transactionRetryCounter.inc();
-        await new Promise((resolve) => setTimeout(resolve, attempt * 50));
-        continue;
+        await client.query("RELEASE SAVEPOINT cockroach_restart");
+        await client.query("COMMIT");
+
+        return result;
+      } catch (error) {
+        if (isRetryableCockroachError(error) && attempt < maxRetries) {
+          transactionRetryCounter.inc();
+
+          await client.query("ROLLBACK TO SAVEPOINT cockroach_restart");
+
+          const backoffMs = Math.min(1000, attempt * attempt * 50);
+          await new Promise((resolve) => setTimeout(resolve, backoffMs));
+
+          continue;
+        }
+
+        throw error;
       }
-
-      throw error;
-    } finally {
-      client.release();
     }
-  }
+  } catch (error) {
+    try {
+      await client.query("ROLLBACK");
+    } catch (_) {}
 
-  throw lastError;
+    throw error;
+  } finally {
+    client.release();
+  }
 }
 
 app.get("/health", async (req, res) => {
