@@ -93,9 +93,11 @@ async function main() {
     flights.find((f) => Number(f.available_seats) > 0) ||
     flights[0];
 
+  const runId = `${Date.now()}-${Math.floor(Math.random() * 100000)}`;
+
   const tasks = Array.from({ length: TOTAL_REQUESTS }, (_, i) => {
     const customerId = customerIds[i % customerIds.length];
-    const seatNo = `B${i + 1}`;
+    const seatNo = `B-${runId}-${i + 1}`;
     return () => reserveOnce(customerId, flight.flight_id, seatNo);
   });
 

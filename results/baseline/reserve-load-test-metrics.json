@@ -2,53 +2,53 @@
   "experiment": "baseline",
   "api_base_url": "http://localhost:3000",
   "total_requests": 50,
-  "concurrency": 50,
-  "success": 41,
-  "failed": 9,
-  "success_rate": 82,
-  "avg_latency_ms": 4776.35,
-  "p95_latency_ms": 6627.28,
-  "p99_latency_ms": 7436.79,
-  "throughput_tps": 6.34,
-  "duration_sec": 7.89,
+  "concurrency": 10,
+  "success": 45,
+  "failed": 5,
+  "success_rate": 90,
+  "avg_latency_ms": 1534.15,
+  "p95_latency_ms": 8787.15,
+  "p99_latency_ms": 8810.52,
+  "throughput_tps": 5.59,
+  "duration_sec": 8.95,
   "status_breakdown": {
-    "201": 41,
-    "500": 9
+    "201": 45,
+    "500": 5
   },
   "sample_errors": [
     {
       "ok": false,
       "status": 500,
-      "latency_ms": 6190.867609,
-      "message": "restart transaction: TransactionRetryWithProtoRefreshError: WriteTooOldError: write for key /Table/108/1/\"\\xea(\\xde\\x06\\x19zI\\xbf\\xa9;\\xda/ی\\x88y\"/0 at timestamp 1779091875.930155736,0 too old; must write at or above 1779091875.930155736,2: \"sql txn\" meta={id=2b8f28a7 key=/Table/109/1/\"\\U000af7dd\\\\\\xb1F$\\x8fx\\x94\\x86\\x92e\\xf8\\x9c\"/0 iso=Serializable pri=0.00768309 epo=0 ts=1779091875.930155736,2 min=1779091875.930155736,0 seq=2} lock=true stat=PENDING rts=1779091875.930155736,0 wto=false gul=1779091876.430155736,0",
+      "latency_ms": 8810.519843,
+      "message": "restart transaction: TransactionRetryWithProtoRefreshError: WriteTooOldError: write for key /Table/108/1/\"\\xe2\\x16V\\xb2RoJё\\rt\\xa1\\x86\\x05_&\"/0 at timestamp 1779093498.511126525,2 too old; must write at or above 1779093499.608030441,3: \"sql txn\" meta={id=251965c2 key=/Table/109/1/\"\\x1d\\xb9\\xa09.\\xf8E\\x98\\xa5\\xeb\\x96J\\xe9lȡ\"/0 iso=Serializable pri=0.02850289 epo=9 ts=1779093499.743151714,2 min=1779093494.556278254,0 seq=3} lock=true stat=PENDING rts=1779093498.511126525,2 wto=false gul=1779093495.056278254,0 isn=1",
       "code": "40001"
     },
     {
       "ok": false,
       "status": 500,
-      "latency_ms": 6381.75872,
-      "message": "restart transaction: TransactionRetryWithProtoRefreshError: WriteTooOldError: write for key /Table/108/1/\"\\xea(\\xde\\x06\\x19zI\\xbf\\xa9;\\xda/ی\\x88y\"/0 at timestamp 1779091876.060537853,0 too old; must write at or above 1779091876.060537853,2: \"sql txn\" meta={id=da0b16c7 key=/Table/109/1/\"\\xae\\x1c-S'UIP\\xaf\\xeee\\xb8\\x91*\\xa6\\xe7\"/0 iso=Serializable pri=0.00422141 epo=0 ts=1779091876.060537853,2 min=1779091876.060537853,0 seq=2} lock=true stat=PENDING rts=1779091876.060537853,0 wto=false gul=1779091876.560537853,0",
+      "latency_ms": 8787.148368,
+      "message": "restart transaction: TransactionRetryWithProtoRefreshError: WriteTooOldError: write for key /Table/108/1/\"\\xe2\\x16V\\xb2RoJё\\rt\\xa1\\x86\\x05_&\"/0 at timestamp 1779093498.511126525,2 too old; must write at or above 1779093499.608030441,3: \"sql txn\" meta={id=079cbb8a key=/Table/109/1/\"6\\x05\\xd3uM\\xa5F\\x8d\\x9e\\xb5ǉJ\\xcd?%\"/0 iso=Serializable pri=0.06884751 epo=9 ts=1779093499.743588795,2 min=1779093494.648109160,0 seq=3} lock=true stat=PENDING rts=1779093498.511126525,2 wto=false gul=1779093495.148109160,0 isn=1",
       "code": "40001"
     },
     {
       "ok": false,
       "status": 500,
-      "latency_ms": 6415.96276,
-      "message": "restart transaction: TransactionRetryWithProtoRefreshError: ReadWithinUncertaintyIntervalError: read at time 1779091876.143195508,0 encountered previous write with future timestamp 1779091876.143195508,1 within uncertainty interval `t <= (local=1779091876.156524953,0, global=1779091876.643195508,0)`; observed timestamps: [{1 1779091876.156524953,0} {2 1779091876.143195508,0}]: \"sql txn\" meta={id=bb57afd0 key=/Min iso=Serializable pri=0.01643449 epo=0 ts=1779091876.143195508,0 min=1779091876.143195508,0 seq=0} lock=false stat=PENDING rts=1779091876.143195508,0 wto=false gul=1779091876.643195508,0",
+      "latency_ms": 8800.2308,
+      "message": "restart transaction: TransactionRetryWithProtoRefreshError: WriteTooOldError: write for key /Table/108/1/\"\\xe2\\x16V\\xb2RoJё\\rt\\xa1\\x86\\x05_&\"/0 at timestamp 1779093498.511126525,2 too old; must write at or above 1779093499.608030441,3: \"sql txn\" meta={id=deaf4abb key=/Table/109/1/\".\\x1fB\\xd8v\\xb3F\\xa0\\x83\\xaaL\\xfc\\fu\\xd8\\xc5\"/0 iso=Serializable pri=0.06195339 epo=9 ts=1779093499.742428672,2 min=1779093494.583709554,0 seq=3} lock=true stat=PENDING rts=1779093498.511126525,2 wto=false gul=1779093495.083709554,0 isn=1",
       "code": "40001"
     },
     {
       "ok": false,
       "status": 500,
-      "latency_ms": 6419.547947,
-      "message": "restart transaction: TransactionRetryWithProtoRefreshError: ReadWithinUncertaintyIntervalError: read at time 1779091876.136699616,0 encountered previous write with future timestamp 1779091876.143195508,1 within uncertainty interval `t <= (local=1779091876.167374419,0, global=1779091876.636699616,0)`; observed timestamps: [{1 1779091876.167374419,0} {2 1779091876.136699616,0}]: \"sql txn\" meta={id=7bc59898 key=/Min iso=Serializable pri=0.00208728 epo=0 ts=1779091876.136699616,0 min=1779091876.136699616,0 seq=0} lock=false stat=PENDING rts=1779091876.136699616,0 wto=false gul=1779091876.636699616,0",
+      "latency_ms": 8766.386114,
+      "message": "restart transaction: TransactionRetryWithProtoRefreshError: WriteTooOldError: write for key /Table/108/1/\"\\xe2\\x16V\\xb2RoJё\\rt\\xa1\\x86\\x05_&\"/0 at timestamp 1779093498.511126525,2 too old; must write at or above 1779093499.608030441,3: \"sql txn\" meta={id=0853f04d key=/Table/109/1/\"\\xe0\\x13\\xad\\x15\\x89\\xe4A7\\x87\\x04\\xf8k\\\\\\xb3m\\x01\"/0 iso=Serializable pri=0.07767850 epo=9 ts=1779093499.742807101,2 min=1779093494.629470669,0 seq=3} lock=true stat=PENDING rts=1779093498.511126525,2 wto=false gul=1779093495.129470669,0 isn=1",
       "code": "40001"
     },
     {
       "ok": false,
       "status": 500,
-      "latency_ms": 6627.282159,
-      "message": "restart transaction: TransactionRetryWithProtoRefreshError: WriteTooOldError: write for key /Table/108/1/\"\\xea(\\xde\\x06\\x19zI\\xbf\\xa9;\\xda/ی\\x88y\"/0 at timestamp 1779091876.266076099,0 too old; must write at or above 1779091876.317701455,2: \"sql txn\" meta={id=43521773 key=/Table/109/1/\"\\x9a\\xcbφGJH\\\"\\xa9\\xf03\\xdc+\\\\\\x04\\xeb\"/0 iso=Serializable pri=0.01173900 epo=0 ts=1779091876.317701455,2 min=1779091876.266076099,0 seq=2} lock=true stat=PENDING rts=1779091876.266076099,0 wto=false gul=1779091876.766076099,0",
+      "latency_ms": 8775.443727,
+      "message": "restart transaction: TransactionRetryWithProtoRefreshError: WriteTooOldError: write for key /Table/108/1/\"\\xe2\\x16V\\xb2RoJё\\rt\\xa1\\x86\\x05_&\"/0 at timestamp 1779093498.511126525,2 too old; must write at or above 1779093499.608030441,3: \"sql txn\" meta={id=d883c5bf key=/Table/109/1/\"\\xaf\\x949\\x9eS\\xb6O\\t\\xa2b@F\\xc3x\\xd7\\xdf\"/0 iso=Serializable pri=0.08976851 epo=9 ts=1779093499.693763345,2 min=1779093494.627301143,0 seq=3} lock=true stat=PENDING rts=1779093498.511126525,2 wto=false gul=1779093495.127301143,0 isn=1",
       "code": "40001"
     }
   ]

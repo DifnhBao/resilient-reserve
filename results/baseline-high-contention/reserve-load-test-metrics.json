@@ -1,0 +1,55 @@
+{
+  "experiment": "baseline-high-contention",
+  "api_base_url": "http://localhost:3000",
+  "total_requests": 50,
+  "concurrency": 50,
+  "success": 5,
+  "failed": 45,
+  "success_rate": 10,
+  "avg_latency_ms": 1290.52,
+  "p95_latency_ms": 1908.95,
+  "p99_latency_ms": 3270.01,
+  "throughput_tps": 14.72,
+  "duration_sec": 3.4,
+  "status_breakdown": {
+    "201": 5,
+    "409": 45
+  },
+  "sample_errors": [
+    {
+      "ok": false,
+      "status": 409,
+      "latency_ms": 219.830403,
+      "message": "duplicate key value violates unique constraint \"reservations_flight_id_seat_no_key\"",
+      "code": "23505"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "latency_ms": 965.64566,
+      "message": "duplicate key value violates unique constraint \"reservations_flight_id_seat_no_key\"",
+      "code": "23505"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "latency_ms": 961.474376,
+      "message": "duplicate key value violates unique constraint \"reservations_flight_id_seat_no_key\"",
+      "code": "23505"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "latency_ms": 966.166237,
+      "message": "duplicate key value violates unique constraint \"reservations_flight_id_seat_no_key\"",
+      "code": "23505"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "latency_ms": 971.217513,
+      "message": "duplicate key value violates unique constraint \"reservations_flight_id_seat_no_key\"",
+      "code": "23505"
+    }
+  ]
+}
