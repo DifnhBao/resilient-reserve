@@ -1,0 +1,80 @@
+{
+  "experiment": "baseline",
+  "scenario": "concurrent booking same seat",
+  "flight_no": "VN200",
+  "seat_no": "LAST-SEAT",
+  "total_requests": 10,
+  "success": 1,
+  "failed": 9,
+  "duration_sec": 0.28,
+  "status_breakdown": {
+    "201": 1,
+    "409": 9
+  },
+  "results": [
+    {
+      "ok": true,
+      "status": 201,
+      "data": {
+        "success": true,
+        "latency_ms": 67.675956,
+        "transaction_attempt": 1,
+        "reservation": {
+          "reservation_id": "7dc451ae-1cda-4c1a-a9c9-54c2dfe10d5c",
+          "customer_id": "65ad8681-ba3a-4b5e-a2fc-9d9f152ef394",
+          "flight_id": "9cde8c39-4a7a-4221-9d3a-fe37d15273cc",
+          "seat_no": "LAST-SEAT",
+          "status": "CONFIRMED",
+          "booking_time": "2026-05-18T07:55:53.004Z"
+        }
+      }
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "message": "Sold out"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "message": "Sold out"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "message": "Sold out"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "message": "Sold out"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "message": "Sold out"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "message": "Sold out"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "message": "Sold out"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "message": "Sold out"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "message": "Sold out"
+    }
+  ],
+  "expected_behavior": "Only one request should succeed for the same flight_id and seat_no. Others should fail with duplicate seat or conflict.",
+  "consistency_expectation": "No duplicate confirmed reservation for the same flight_id and seat_no."
+}

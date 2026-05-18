@@ -1,0 +1,49 @@
+{
+  "experiment": "baseline",
+  "api_base_url": "http://localhost:3000",
+  "total_requests": 5,
+  "concurrency": 2,
+  "success": 0,
+  "failed": 5,
+  "success_rate": 0,
+  "avg_latency_ms": 17.38,
+  "p95_latency_ms": 26.73,
+  "p99_latency_ms": 26.73,
+  "throughput_tps": 37.59,
+  "duration_sec": 0.13,
+  "status_breakdown": {
+    "409": 5
+  },
+  "sample_errors": [
+    {
+      "ok": false,
+      "status": 409,
+      "latency_ms": 21.185901,
+      "message": "Sold out"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "latency_ms": 26.732591,
+      "message": "Sold out"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "latency_ms": 14.370079,
+      "message": "Sold out"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "latency_ms": 13.496633,
+      "message": "Sold out"
+    },
+    {
+      "ok": false,
+      "status": 409,
+      "latency_ms": 11.134299,
+      "message": "Sold out"
+    }
+  ]
+}

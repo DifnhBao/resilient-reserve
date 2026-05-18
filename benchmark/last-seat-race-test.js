@@ -19,7 +19,7 @@ async function main() {
   const flight = flightsRes.data.find((f) => f.flight_no === "VN999");
 
   if (!flight) {
-    throw new Error("VN200 not found");
+    throw new Error("VN999 not found");
   }
 
   const customerIds = [
@@ -59,7 +59,7 @@ async function main() {
   const metrics = {
     experiment: EXPERIMENT,
     scenario: "concurrent booking same seat",
-    flight_no: "VN200",
+    flight_no: flight.flight_no,
     seat_no: "LAST-SEAT",
     total_requests: results.length,
     success,
