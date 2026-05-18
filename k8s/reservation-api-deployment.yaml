@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: reservation-api
-          image: resilient-reserve-api:1.0
+          image: resilient-reserve-api:1.1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
