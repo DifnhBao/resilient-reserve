@@ -86,7 +86,12 @@ async function main() {
   ];
 
   const { flights } = await getSeedData();
-  const flight = flights.find((f) => Number(f.available_seats) > 0) || flights[0];
+  // const flight = flights.find((f) => Number(f.available_seats) > 0) || flights[0];
+  // Sửa benchmark để ưu tiên flight VNLOAD
+  const flight =
+    flights.find((f) => f.flight_no === "VNLOAD" && Number(f.available_seats) > 0) ||
+    flights.find((f) => Number(f.available_seats) > 0) ||
+    flights[0];
 
   const tasks = Array.from({ length: TOTAL_REQUESTS }, (_, i) => {
     const customerId = customerIds[i % customerIds.length];
