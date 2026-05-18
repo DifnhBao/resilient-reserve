@@ -1,3 +1,5 @@
+# Ý nghĩa: Chaos Mesh sẽ chọn ngẫu nhiên 1 pod CockroachDB và kill nó. 
+# Kubernetes StatefulSet sẽ tự tạo lại pod, PVC giữ dữ liệu, CockroachDB còn 2/3 node nên vẫn có quorum.
 apiVersion: chaos-mesh.org/v1alpha1
 kind: PodChaos
 metadata:
