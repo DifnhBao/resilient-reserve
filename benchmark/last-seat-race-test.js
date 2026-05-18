@@ -8,7 +8,15 @@ const RACE_REQUESTS = Number(process.env.RACE_REQUESTS || 10);
 
 async function main() {
   const flightsRes = await axios.get(`${API_BASE_URL}/flights`);
-  const flight = flightsRes.data.find((f) => f.flight_no === "VN200");
+
+  /*
+  Vì VN999 chỉ có 1 ghế, kết quả kỳ vọng rất rõ:
+    10 request đồng thời tranh cùng ghế LAST-SEAT
+    1 request thành công
+    9 request thất bại do duplicate_seat hoặc conflict
+    consistency checker vẫn 0 rows
+  */
+  const flight = flightsRes.data.find((f) => f.flight_no === "VN999");
 
   if (!flight) {
     throw new Error("VN200 not found");
