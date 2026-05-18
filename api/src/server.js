@@ -149,6 +149,14 @@ async function runSerializableTransaction(fn, maxRetries = 10) {
   }
 }
 
+app.get("/live", (req, res) => {
+  requestCounter.inc({ method: "GET", route: "/live", status: "200" });
+  res.status(200).json({
+    status: "alive",
+    uptime_seconds: process.uptime(),
+  });
+});
+
 app.get("/health", async (req, res) => {
   try {
     await pool.query("SELECT 1");
