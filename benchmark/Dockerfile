@@ -2,7 +2,7 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-COPY api/package*.json ./
+COPY benchmark/package*.json ./
 RUN npm ci --omit=dev
 
 COPY benchmark ./benchmark

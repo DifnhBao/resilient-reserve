@@ -1,0 +1,50 @@
+{
+  "experiment": "pod-kill-v2",
+  "api_base_url": "http://localhost:3000",
+  "total_requests": 300,
+  "concurrency": 5,
+  "success": 11,
+  "failed": 289,
+  "success_rate": 3.67,
+  "avg_latency_ms": 285.09,
+  "p95_latency_ms": 380.69,
+  "p99_latency_ms": 15708.54,
+  "throughput_tps": 17.06,
+  "duration_sec": 17.59,
+  "status_breakdown": {
+    "0": 289,
+    "201": 11
+  },
+  "sample_errors": [
+    {
+      "ok": false,
+      "status": 0,
+      "latency_ms": 15718.317598,
+      "message": "socket hang up"
+    },
+    {
+      "ok": false,
+      "status": 0,
+      "latency_ms": 15720.708384,
+      "message": "socket hang up"
+    },
+    {
+      "ok": false,
+      "status": 0,
+      "latency_ms": 15726.335344,
+      "message": "socket hang up"
+    },
+    {
+      "ok": false,
+      "status": 0,
+      "latency_ms": 15708.54067,
+      "message": "socket hang up"
+    },
+    {
+      "ok": false,
+      "status": 0,
+      "latency_ms": 4962.794526,
+      "message": "socket hang up"
+    }
+  ]
+}
