@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: benchmark-pod-kill
+  namespace: resilient-reserve
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: benchmark-runner
+        experiment: pod-kill
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: benchmark
+          image: resilient-reserve-benchmark:1.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: API_BASE_URL
+              value: "http://reservation-api.resilient-reserve.svc.cluster.local:3000"
+            - name: EXPERIMENT
+              value: "pod-kill-job"
+            - name: TOTAL_REQUESTS
+              value: "500"
+            - name: CONCURRENCY
+              value: "5"
+            - name: FLIGHT_NO
+              value: "VNPODKILLJOB1"
