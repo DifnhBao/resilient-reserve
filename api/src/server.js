@@ -19,6 +19,26 @@ const pool = new Pool({
   max: Number(process.env.DB_POOL_SIZE || 10),
 });
 
+// Mục tiêu: khi DB pod bị kill, API ghi log lỗi thay vì crash process.
+pool.on("error", (error) => {
+  console.error("Unexpected database pool error:", {
+    message: error.message,
+    code: error.code,
+  });
+});
+
+process.on("unhandledRejection", (reason) => {
+  console.error("Unhandled promise rejection:", reason);
+});
+
+process.on("uncaughtException", (error) => {
+  console.error("Uncaught exception:", {
+    message: error.message,
+    code: error.code,
+    stack: error.stack,
+  });
+});
+
 const register = new promClient.Registry();
 promClient.collectDefaultMetrics({ register });
 
