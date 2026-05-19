@@ -6,6 +6,7 @@ const API_BASE_URL = process.env.API_BASE_URL || "http://localhost:3000";
 const TOTAL_REQUESTS = Number(process.env.TOTAL_REQUESTS || 20);
 const CONCURRENCY = Number(process.env.CONCURRENCY || 5);
 const EXPERIMENT = process.env.EXPERIMENT || "baseline";
+const FLIGHT_NO = process.env.FLIGHT_NO || "VNPODKILLJOB1";
 
 function percentile(values, p) {
   if (values.length === 0) return 0;
@@ -86,12 +87,29 @@ async function main() {
   ];
 
   const { flights } = await getSeedData();
-  // const flight = flights.find((f) => Number(f.available_seats) > 0) || flights[0];
-  // Sửa benchmark để ưu tiên flight VNLOAD2
-  const flight =
-    flights.find((f) => f.flight_no === "VNPODKILLJOB1" && Number(f.available_seats) > 0) ||
-    flights.find((f) => Number(f.available_seats) > 0) ||
-    flights[0];
+
+  if (!FLIGHT_NO) {
+    throw new Error("Missing required env FLIGHT_NO");
+  }
+
+  const flight = flights.find((f) => f.flight_no === FLIGHT_NO);
+
+  if (!flight) {
+    throw new Error(`Target flight not found: ${FLIGHT_NO}`);
+  }
+
+  if (Number(flight.available_seats) <= 0) {
+    throw new Error(
+      `Target flight ${FLIGHT_NO} is sold out. available_seats=${flight.available_seats}`
+    );
+  }
+
+  console.log("Selected flight:", {
+    flight_no: flight.flight_no,
+    flight_id: flight.flight_id,
+    total_seats: flight.total_seats,
+    available_seats: flight.available_seats,
+  });
 
   const runId = `${Date.now()}-${Math.floor(Math.random() * 100000)}`;
 

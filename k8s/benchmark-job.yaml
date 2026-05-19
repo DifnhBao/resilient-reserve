@@ -20,10 +20,10 @@ spec:
             - name: API_BASE_URL
               value: "http://reservation-api.resilient-reserve.svc.cluster.local:3000"
             - name: EXPERIMENT
-              value: "pod-kill-job"
+              value: "pod-kill-final"
             - name: TOTAL_REQUESTS
-              value: "500"
+              value: "1500"
             - name: CONCURRENCY
-              value: "5"
+              value: "1"
             - name: FLIGHT_NO
-              value: "VNPODKILLJOB1"
+              value: "VNPODKILLJOB7"

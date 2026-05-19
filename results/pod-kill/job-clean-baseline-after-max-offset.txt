@@ -1,0 +1,24 @@
+Selected flight: {
+  flight_no: 'VNPODKILLJOB4',
+  flight_id: '44095cc5-11d5-4c73-824a-759dee18d0ba',
+  total_seats: '1000',
+  available_seats: '1000'
+}
+{
+  "experiment": "pod-kill-clean",
+  "api_base_url": "http://reservation-api.resilient-reserve.svc.cluster.local:3000",
+  "total_requests": 500,
+  "concurrency": 1,
+  "success": 500,
+  "failed": 0,
+  "success_rate": 100,
+  "avg_latency_ms": 109.09,
+  "p95_latency_ms": 222.42,
+  "p99_latency_ms": 462.71,
+  "throughput_tps": 9.44,
+  "duration_sec": 52.97,
+  "status_breakdown": {
+    "201": 500
+  },
+  "sample_errors": []
+}
