@@ -26,6 +26,6 @@ spec:
             - name: CONCURRENCY
               value: "1"
             - name: FLIGHT_NO
-              value: "VNVIDEO2"
+              value: "VNPODKILLJOB2"
             - name: HTTP_TIMEOUT_MS
               value: "10000"

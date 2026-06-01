@@ -1,0 +1,7 @@
+NAME                              READY   STATUS      RESTARTS        AGE     IP            NODE                              NOMINATED NODE   READINESS GATES
+benchmark-pod-kill-4wdjg          0/1     Completed   0               74s     10.244.0.19   resilient-reserve-control-plane   <none>           <none>
+cockroachdb-0                     1/1     Running     4 (39m ago)     3h55m   10.244.0.13   resilient-reserve-control-plane   <none>           <none>
+cockroachdb-1                     1/1     Running     0               37m     10.244.0.17   resilient-reserve-control-plane   <none>           <none>
+cockroachdb-2                     1/1     Running     2 (59s ago)     74s     10.244.0.20   resilient-reserve-control-plane   <none>           <none>
+reservation-api-dcdf58fff-njvx8   1/1     Running     12 (5h7m ago)   13d     10.244.0.9    resilient-reserve-control-plane   <none>           <none>
+reservation-api-dcdf58fff-xdj8b   1/1     Running     12 (5h7m ago)   13d     10.244.0.2    resilient-reserve-control-plane   <none>           <none>

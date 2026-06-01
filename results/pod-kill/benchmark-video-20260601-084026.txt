@@ -1,0 +1,61 @@
+Selected flight: {
+  flight_no: 'VNDEMO1',
+  flight_id: '3bdb7a48-14a1-4c54-9d4c-1b98fb2587dc',
+  total_seats: '1000',
+  available_seats: '1000'
+}
+{
+  "experiment": "pod-kill-video",
+  "api_base_url": "http://reservation-api.resilient-reserve.svc.cluster.local:3000",
+  "total_requests": 500,
+  "concurrency": 1,
+  "success": 463,
+  "failed": 37,
+  "success_rate": 92.6,
+  "avg_latency_ms": 109.45,
+  "p95_latency_ms": 287.85,
+  "p99_latency_ms": 1007.37,
+  "throughput_tps": 9.4,
+  "duration_sec": 53.19,
+  "status_breakdown": {
+    "201": 463,
+    "500": 37
+  },
+  "sample_errors": [
+    {
+      "ok": false,
+      "status": 500,
+      "latency_ms": 27.523729,
+      "message": "remote wall time is too far ahead (1.964308543s) to be trustworthy",
+      "code": "XXUUU"
+    },
+    {
+      "ok": false,
+      "status": 500,
+      "latency_ms": 6.913463,
+      "message": "remote wall time is too far ahead (1.950991245s) to be trustworthy",
+      "code": "XXUUU"
+    },
+    {
+      "ok": false,
+      "status": 500,
+      "latency_ms": 9.468533,
+      "message": "remote wall time is too far ahead (1.941664018s) to be trustworthy",
+      "code": "XXUUU"
+    },
+    {
+      "ok": false,
+      "status": 500,
+      "latency_ms": 7.151363,
+      "message": "remote wall time is too far ahead (1.935035823s) to be trustworthy",
+      "code": "XXUUU"
+    },
+    {
+      "ok": false,
+      "status": 500,
+      "latency_ms": 8.433835,
+      "message": "remote wall time is too far ahead (1.92791814s) to be trustworthy",
+      "code": "XXUUU"
+    }
+  ]
+}

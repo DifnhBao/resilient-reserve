@@ -1,0 +1,4 @@
+id	address	sql_address	build	started_at	updated_at	locality	is_available	is_live
+1	cockroachdb-0.cockroachdb.resilient-reserve.svc.cluster.local:26257	cockroachdb-0.cockroachdb.resilient-reserve.svc.cluster.local:26257	v24.1.0	2026-06-01 08:02:57.19899 +0000 UTC	2026-06-01 08:07:45.143696 +0000 UTC		true	true
+2	cockroachdb-2.cockroachdb.resilient-reserve.svc.cluster.local:26257	cockroachdb-2.cockroachdb.resilient-reserve.svc.cluster.local:26257	v24.1.0	2026-06-01 07:51:08.842268 +0000 UTC	2026-06-01 08:07:45.794606 +0000 UTC		true	true
+3	cockroachdb-1.cockroachdb.resilient-reserve.svc.cluster.local:26257	cockroachdb-1.cockroachdb.resilient-reserve.svc.cluster.local:26257	v24.1.0	2026-06-01 08:04:24.269526 +0000 UTC	2026-06-01 08:07:45.821066 +0000 UTC		true	true

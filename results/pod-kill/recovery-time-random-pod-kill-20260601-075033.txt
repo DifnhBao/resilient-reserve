@@ -1,0 +1,55 @@
+============================================================
+Random Pod Kill Recovery Measurement
+============================================================
+Experiment name              : random-pod-kill-recovery-measurement
+Namespace                    : resilient-reserve
+App label                    : cockroachdb
+Chaos file                   : chaos/pod-kill.yaml
+
+Chaos mode                   : random one pod selected by Chaos Mesh
+Killed pod                   : cockroachdb-2
+Detection reason             : pod UID changed from 10a664d5-5028-4554-8f06-9fce7f501cba to f6b07d97-7e1a-4120-987e-511a3d34f3ee
+
+Old pod UID                  : 10a664d5-5028-4554-8f06-9fce7f501cba
+Old pod start time           : 2026-05-19T08:03:29Z
+New pod UID                  : f6b07d97-7e1a-4120-987e-511a3d34f3ee
+New pod start time           : 2026-06-01T07:50:52Z
+
+Chaos applied at ISO         : 2026-06-01T07:50:38+00:00
+Kill detected at ISO         : 2026-06-01T07:50:56+00:00
+Ready detected at ISO        : 2026-06-01T07:51:14+00:00
+
+Recovery time from kill      : 17.103 sec
+Recovery time from apply     : 35.270 sec
+
+Interpretation:
+- Chaos Mesh selected one CockroachDB pod randomly using mode: one.
+- The script detected which pod was killed by watching deletionTimestamp or UID change.
+- Recovery time from kill measures the time between detecting pod termination/replacement and the pod becoming Ready again.
+- Recovery time from apply measures the time between applying Chaos Mesh PodChaos and the pod becoming Ready again.
+
+============================================================
+All initial pod UIDs
+============================================================
+cockroachdb-0 old_uid=5e6b50af-d367-458c-9025-54e345bf9586 old_start=2026-06-01T04:46:29Z
+cockroachdb-1 old_uid=a048fb94-31ef-474b-b6e3-f7b62fc5c41b old_start=2026-06-01T04:57:14Z
+cockroachdb-2 old_uid=10a664d5-5028-4554-8f06-9fce7f501cba old_start=2026-05-19T08:03:29Z
+
+============================================================
+Pods after recovery
+============================================================
+NAME                              READY   STATUS      RESTARTS         AGE    IP            NODE                              NOMINATED NODE   READINESS GATES
+benchmark-pod-kill-r2hqt          0/1     Completed   0                174m   10.244.0.14   resilient-reserve-control-plane   <none>           <none>
+cockroachdb-0                     1/1     Running     3 (10m ago)      3h4m   10.244.0.13   resilient-reserve-control-plane   <none>           <none>
+cockroachdb-1                     1/1     Running     1 (173m ago)     174m   10.244.0.15   resilient-reserve-control-plane   <none>           <none>
+cockroachdb-2                     1/1     Running     0                26s    10.244.0.16   resilient-reserve-control-plane   <none>           <none>
+reservation-api-dcdf58fff-njvx8   1/1     Running     12 (4h17m ago)   13d    10.244.0.9    resilient-reserve-control-plane   <none>           <none>
+reservation-api-dcdf58fff-xdj8b   1/1     Running     12 (4h17m ago)   13d    10.244.0.2    resilient-reserve-control-plane   <none>           <none>
+
+============================================================
+CockroachDB node status after recovery
+============================================================
+id	address	sql_address	build	started_at	updated_at	locality	is_available	is_live
+1	cockroachdb-0.cockroachdb.resilient-reserve.svc.cluster.local:26257	cockroachdb-0.cockroachdb.resilient-reserve.svc.cluster.local:26257	v24.1.0	2026-06-01 07:40:42.309088 +0000 UTC	2026-06-01 07:51:18.696665 +0000 UTC		true	true
+2	cockroachdb-2.cockroachdb.resilient-reserve.svc.cluster.local:26257	cockroachdb-2.cockroachdb.resilient-reserve.svc.cluster.local:26257	v24.1.0	2026-06-01 07:51:08.842268 +0000 UTC	2026-06-01 07:51:17.968107 +0000 UTC		true	true
+3	NULL	NULL	NULL	NULL	2026-06-01 07:51:17.709946 +0000 UTC	NULL	true	false
