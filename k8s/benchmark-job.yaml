@@ -9,21 +9,23 @@ spec:
     metadata:
       labels:
         app: benchmark-runner
-        experiment: pod-kill
+        experiment: pod-kill-default
     spec:
       restartPolicy: Never
       containers:
         - name: benchmark
-          image: resilient-reserve-benchmark:1.0
+          image: resilient-reserve-benchmark:1.1
           imagePullPolicy: IfNotPresent
           env:
             - name: API_BASE_URL
               value: "http://reservation-api.resilient-reserve.svc.cluster.local:3000"
             - name: EXPERIMENT
-              value: "pod-kill-final"
+              value: "pod-kill-default"
             - name: TOTAL_REQUESTS
-              value: "1500"
+              value: "500"
             - name: CONCURRENCY
               value: "1"
             - name: FLIGHT_NO
-              value: "VNPODKILLJOB7"
+              value: "VNVIDEO2"
+            - name: HTTP_TIMEOUT_MS
+              value: "10000"

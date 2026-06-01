@@ -7,6 +7,7 @@ const TOTAL_REQUESTS = Number(process.env.TOTAL_REQUESTS || 20);
 const CONCURRENCY = Number(process.env.CONCURRENCY || 5);
 const EXPERIMENT = process.env.EXPERIMENT || "baseline";
 const FLIGHT_NO = process.env.FLIGHT_NO || "VNPODKILLJOB1";
+const HTTP_TIMEOUT_MS = Number(process.env.HTTP_TIMEOUT_MS || 10000);
 
 function percentile(values, p) {
   if (values.length === 0) return 0;
@@ -16,7 +17,10 @@ function percentile(values, p) {
 }
 
 async function getSeedData() {
-  const flightsRes = await axios.get(`${API_BASE_URL}/flights`);
+  const flightsRes = await axios.get(`${API_BASE_URL}/flights`, {
+    timeout: HTTP_TIMEOUT_MS,
+  });
+
   const flights = flightsRes.data;
 
   if (!flights.length) {
@@ -34,6 +38,8 @@ async function reserveOnce(customerId, flightId, seatNo) {
       customer_id: customerId,
       flight_id: flightId,
       seat_no: seatNo,
+    }, {
+      timeout: HTTP_TIMEOUT_MS,
     });
 
     const end = process.hrtime.bigint();
@@ -52,7 +58,7 @@ async function reserveOnce(customerId, flightId, seatNo) {
       status: error.response?.status || 0,
       latency_ms: Number(end - start) / 1_000_000,
       message: error.response?.data?.message || error.message,
-      code: error.response?.data?.code,
+      code: error.response?.data?.code || error.code,
     };
   }
 }
