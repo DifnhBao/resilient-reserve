@@ -1,6 +1,0 @@
-NAME                              READY   STATUS    RESTARTS         AGE     IP            NODE                              NOMINATED NODE   READINESS GATES
-cockroachdb-0                     1/1     Running   4 (4m57s ago)    3h21m   10.244.0.13   resilient-reserve-control-plane   <none>           <none>
-cockroachdb-1                     1/1     Running   0                3m25s   10.244.0.17   resilient-reserve-control-plane   <none>           <none>
-cockroachdb-2                     1/1     Running   0                16m     10.244.0.16   resilient-reserve-control-plane   <none>           <none>
-reservation-api-dcdf58fff-njvx8   1/1     Running   12 (4h33m ago)   13d     10.244.0.9    resilient-reserve-control-plane   <none>           <none>
-reservation-api-dcdf58fff-xdj8b   1/1     Running   12 (4h33m ago)   13d     10.244.0.2    resilient-reserve-control-plane   <none>           <none>

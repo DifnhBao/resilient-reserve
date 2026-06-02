@@ -1,3 +1,0 @@
-flight_no	total_seats	available_seats
-VN100	3	2
-VN200	2	2

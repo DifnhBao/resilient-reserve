@@ -1,0 +1,40 @@
+Selected flight: {
+  flight_no: 'VNREHEARSAL2',
+  flight_id: '51192136-285c-43ca-bbc9-52f9f7719d4e',
+  total_seats: '1000',
+  available_seats: '1000'
+}
+{
+  "experiment": "pod-kill-rehearsal",
+  "api_base_url": "http://reservation-api.resilient-reserve.svc.cluster.local:3000",
+  "total_requests": 300,
+  "concurrency": 1,
+  "success": 298,
+  "failed": 2,
+  "success_rate": 99.33,
+  "avg_latency_ms": 227.15,
+  "p95_latency_ms": 970.17,
+  "p99_latency_ms": 1443.87,
+  "throughput_tps": 4.59,
+  "duration_sec": 65.41,
+  "status_breakdown": {
+    "201": 298,
+    "500": 2
+  },
+  "sample_errors": [
+    {
+      "ok": false,
+      "status": 500,
+      "latency_ms": 538.353941,
+      "message": "server is shutting down",
+      "code": "57P01"
+    },
+    {
+      "ok": false,
+      "status": 500,
+      "latency_ms": 42.130719,
+      "message": "server is shutting down",
+      "code": "57P01"
+    }
+  ]
+}

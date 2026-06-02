@@ -9,7 +9,7 @@ spec:
     metadata:
       labels:
         app: benchmark-runner
-        experiment: pod-kill-default
+        experiment: pod-kill
     spec:
       restartPolicy: Never
       containers:
@@ -20,12 +20,12 @@ spec:
             - name: API_BASE_URL
               value: "http://reservation-api.resilient-reserve.svc.cluster.local:3000"
             - name: EXPERIMENT
-              value: "pod-kill-default"
+              value: "pod-kill-rehearsal"
             - name: TOTAL_REQUESTS
-              value: "500"
+              value: "300"
             - name: CONCURRENCY
               value: "1"
             - name: FLIGHT_NO
-              value: "VNVIDEO2"
+              value: "VNREHEARSAL2"
             - name: HTTP_TIMEOUT_MS
               value: "10000"

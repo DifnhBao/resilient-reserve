@@ -1,4 +1,0 @@
-flight_no	total_seats	available_seats	confirmed_count	computed_total
-VN100	3	0	3	3
-VN200	2	0	2	2
-VN999	1	0	1	1

@@ -1,0 +1,35 @@
+============================================================
+Consistency Check
+============================================================
+Namespace : resilient-reserve
+Pod       : cockroachdb-1
+SQL file  : db/consistency-check.sql
+============================================================
+SET
+
+Time: 2ms
+
+  check_name | flight_id | flight_no | available_seats
+-------------+-----------+-----------+------------------
+(0 rows)
+
+Time: 92ms
+
+  check_name | flight_id | flight_no | total_seats | available_seats
+-------------+-----------+-----------+-------------+------------------
+(0 rows)
+
+Time: 7ms
+
+  check_name | flight_id | seat_no | duplicate_count
+-------------+-----------+---------+------------------
+(0 rows)
+
+Time: 121ms
+
+  check_name | flight_id | flight_no | total_seats | available_seats | confirmed_count | computed_total
+-------------+-----------+-----------+-------------+-----------------+-----------------+-----------------
+(0 rows)
+
+Time: 22ms
+

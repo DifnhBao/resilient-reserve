@@ -1,4 +1,0 @@
-NAME                    STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
-datadir-cockroachdb-0   Bound    pvc-c4e95545-16c7-43fe-b6b4-d7c78c98ac43   5Gi        RWO            standard       <unset>                 3m34s
-datadir-cockroachdb-1   Bound    pvc-e36a59ff-ca4e-4ca2-9ced-8861a5c1f78b   5Gi        RWO            standard       <unset>                 3m33s
-datadir-cockroachdb-2   Bound    pvc-d5502711-3dae-4a95-9e44-f35c23ae7ba0   5Gi        RWO            standard       <unset>                 3m33s

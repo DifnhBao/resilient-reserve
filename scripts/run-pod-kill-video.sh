@@ -2,7 +2,7 @@
 set -euo pipefail
 
 NAMESPACE="${NAMESPACE:-resilient-reserve}"
-JOB_FILE="${JOB_FILE:-k8s/benchmark-job-video.yaml}"
+JOB_FILE="${JOB_FILE:-k8s/benchmark-job.yaml}"
 JOB_NAME="${JOB_NAME:-benchmark-pod-kill}"
 CHAOS_FILE="${CHAOS_FILE:-chaos/pod-kill.yaml}"
 RESULT_DIR="${RESULT_DIR:-results/pod-kill}"
@@ -26,7 +26,7 @@ echo "Result dir         : $RESULT_DIR"
 echo "Sleep before chaos : $SLEEP_BEFORE_CHAOS sec"
 echo "============================================================"
 
-echo "[1/8] Cleaning old Job and PodChaos..."
+echo "[1/8] Resetting previous benchmark Job and PodChaos if they exist..."
 kubectl delete job "$JOB_NAME" -n "$NAMESPACE" --ignore-not-found=true
 kubectl delete -f "$CHAOS_FILE" --ignore-not-found=true >/dev/null 2>&1 || true
 kubectl delete podchaos --all -n "$NAMESPACE" --ignore-not-found=true >/dev/null 2>&1 || true

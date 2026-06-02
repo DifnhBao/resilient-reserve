@@ -1,0 +1,64 @@
+============================================================
+Random Pod Kill Recovery Measurement
+============================================================
+Experiment name                 : random-pod-kill-recovery-measurement
+Namespace                       : resilient-reserve
+App label                       : cockroachdb
+Chaos file                      : chaos/pod-kill.yaml
+Chaos mode                      : random one pod selected by Chaos Mesh
+
+Final verdict                   : PASS
+DB live wait status             : PASS
+
+Killed pod                      : cockroachdb-1
+Detection reason                : pod UID changed from 909849dd-2e49-435c-a489-28a068c5182d to da3c9f89-4471-4fa7-a03c-73b864b8f60d
+
+Old pod UID                     : 909849dd-2e49-435c-a489-28a068c5182d
+Old pod start time              : 2026-06-01T17:28:57Z
+New pod UID                     : da3c9f89-4471-4fa7-a03c-73b864b8f60d
+New pod start time              : 2026-06-01T17:48:24Z
+
+Chaos applied at ISO            : 2026-06-01T17:48:22+00:00
+Kill detected at ISO            : 2026-06-01T17:48:26+00:00
+Pod Ready detected at ISO       : 2026-06-01T17:48:48+00:00
+DB live detected at ISO         : 2026-06-01T17:48:52+00:00
+
+Pod recovery from kill          : 21.728 sec
+Pod recovery from chaos apply   : 26.002 sec
+DB live recovery from kill      : 26.114 sec
+DB live recovery from apply     : 30.388 sec
+DB live after pod Ready         : 4.386 sec
+
+Final live node count           : 3/3
+Final available+live node count : 3/3
+
+Interpretation:
+- Pod recovery measures when Kubernetes recreates the killed pod and marks it Ready.
+- DB live recovery measures when CockroachDB node status reports all expected nodes as live.
+- DB live recovery is stricter than Kubernetes pod recovery and is the better metric for database self-healing.
+
+============================================================
+All initial pod UIDs
+============================================================
+cockroachdb-0 old_uid=81b6aeff-3842-4960-a41b-98e3c191bbe1 old_start=2026-06-01T17:43:30Z
+cockroachdb-1 old_uid=909849dd-2e49-435c-a489-28a068c5182d old_start=2026-06-01T17:28:57Z
+cockroachdb-2 old_uid=b402231b-1af5-49ca-9ad2-6cdaf29b9975 old_start=2026-06-01T17:29:59Z
+
+============================================================
+Pods after recovery
+============================================================
+NAME                              READY   STATUS      RESTARTS       AGE     IP            NODE                              NOMINATED NODE   READINESS GATES
+benchmark-pod-kill-zznw5          0/1     Completed   0              5m41s   10.244.0.16   resilient-reserve-control-plane   <none>           <none>
+cockroachdb-0                     1/1     Running     1              5m22s   10.244.0.17   resilient-reserve-control-plane   <none>           <none>
+cockroachdb-1                     1/1     Running     1 (17s ago)    29s     10.244.0.18   resilient-reserve-control-plane   <none>           <none>
+cockroachdb-2                     1/1     Running     0              18m     10.244.0.14   resilient-reserve-control-plane   <none>           <none>
+reservation-api-dcdf58fff-njvx8   1/1     Running     17 (23m ago)   13d     10.244.0.3    resilient-reserve-control-plane   <none>           <none>
+reservation-api-dcdf58fff-xdj8b   1/1     Running     17 (23m ago)   13d     10.244.0.5    resilient-reserve-control-plane   <none>           <none>
+
+============================================================
+CockroachDB node status after recovery
+============================================================
+id	address	sql_address	build	started_at	updated_at	locality	is_available	is_live
+1	cockroachdb-0.cockroachdb.resilient-reserve.svc.cluster.local:26257	cockroachdb-0.cockroachdb.resilient-reserve.svc.cluster.local:26257	v24.1.0	2026-06-01 17:43:55.324658 +0000 UTC	2026-06-01 17:48:51.182059 +0000 UTC		true	true
+2	cockroachdb-2.cockroachdb.resilient-reserve.svc.cluster.local:26257	cockroachdb-2.cockroachdb.resilient-reserve.svc.cluster.local:26257	v24.1.0	2026-06-01 17:30:02.859033 +0000 UTC	2026-06-01 17:48:53.965082 +0000 UTC		true	true
+3	cockroachdb-1.cockroachdb.resilient-reserve.svc.cluster.local:26257	cockroachdb-1.cockroachdb.resilient-reserve.svc.cluster.local:26257	v24.1.0	2026-06-01 17:48:42.240173 +0000 UTC	2026-06-01 17:48:51.795604 +0000 UTC		true	true
